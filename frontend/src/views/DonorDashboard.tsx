@@ -65,11 +65,13 @@ export const DonorDashboard: React.FC<DonorDashboardProps> = ({ onOpenAuth }) =>
 
   if (!user) {
     return (
-      <div className="max-w-md mx-auto py-20 text-center space-y-4">
-        <Heart className="w-12 h-12 text-blood-600 mx-auto" />
-        <h2 className="text-2xl font-bold">Donor Portal Access</h2>
+      <div className="max-w-md mx-auto py-20 text-center space-y-4 px-4">
+        <div className="w-16 h-16 bg-blood-100 text-blood-600 rounded-full flex items-center justify-center mx-auto shadow-md">
+          <Heart className="w-8 h-8" />
+        </div>
+        <h2 className="text-2xl font-black text-slate-900 font-display">Donor Portal Access</h2>
         <p className="text-xs text-slate-500">Please log in to manage your availability and view matching blood requests.</p>
-        <button onClick={() => onOpenAuth('login')} className="px-6 py-2.5 bg-blood-600 text-white font-bold text-xs rounded-xl">
+        <button onClick={() => onOpenAuth('login')} className="px-6 py-3 bg-blood-600 hover:bg-blood-700 text-white font-extrabold text-xs rounded-2xl shadow-md">
           Log In to Access
         </button>
       </div>
@@ -80,17 +82,19 @@ export const DonorDashboard: React.FC<DonorDashboardProps> = ({ onOpenAuth }) =>
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       
       {/* Top Welcome Header */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-900 to-blood-950 text-white p-8 rounded-3xl shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-        <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-2xl bg-blood-600 text-white flex items-center justify-center font-black text-2xl shadow-lg">
+      <div className="bg-slate-900 text-white p-8 rounded-3xl shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative overflow-hidden border border-slate-800">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-blood-600/10 blur-[80px] rounded-full pointer-events-none"></div>
+
+        <div className="flex items-center gap-4 relative z-10">
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blood-700 to-blood-500 text-white flex items-center justify-center font-black text-2xl shadow-lg font-display">
             {profile?.blood_group || 'O+'}
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-extrabold font-sans">Welcome back, 👋 {user.first_name || user.username}</h1>
+              <h1 className="text-2xl font-black font-display">Welcome back, 👋 {user.first_name || user.username}</h1>
               {profile?.verification_status === 'VERIFIED' && (
-                <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <ShieldCheck className="w-3 h-3" /> Verified Donor
+                <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5" /> Verified Donor
                 </span>
               )}
             </div>
@@ -101,35 +105,35 @@ export const DonorDashboard: React.FC<DonorDashboardProps> = ({ onOpenAuth }) =>
         </div>
 
         {/* Availability Toggle */}
-        <div className="bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/15 space-y-2 w-full md:w-auto">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300 block">Your Availability Status</span>
+        <div className="bg-slate-800/80 backdrop-blur-md p-3.5 rounded-2xl border border-slate-700 space-y-2 w-full md:w-auto relative z-10">
+          <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-300 block">Your Availability Status</span>
           <div className="flex gap-2">
             <button
               onClick={() => handleStatusChange('AVAILABLE')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all ${
                 profile?.availability_status === 'AVAILABLE'
-                  ? 'bg-emerald-500 text-white shadow-md'
-                  : 'bg-white/10 text-slate-300 hover:bg-white/20'
+                  ? 'bg-emerald-600 text-white shadow-md'
+                  : 'bg-slate-700/60 text-slate-300 hover:bg-slate-700'
               }`}
             >
               🟢 Available
             </button>
             <button
               onClick={() => handleStatusChange('TEMPORARILY_UNAVAILABLE')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all ${
                 profile?.availability_status === 'TEMPORARILY_UNAVAILABLE'
-                  ? 'bg-amber-500 text-white shadow-md'
-                  : 'bg-white/10 text-slate-300 hover:bg-white/20'
+                  ? 'bg-amber-600 text-white shadow-md'
+                  : 'bg-slate-700/60 text-slate-300 hover:bg-slate-700'
               }`}
             >
               🟡 Temp. Unavailable
             </button>
             <button
               onClick={() => handleStatusChange('UNAVAILABLE')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all ${
                 profile?.availability_status === 'UNAVAILABLE'
-                  ? 'bg-slate-700 text-white shadow-md'
-                  : 'bg-white/10 text-slate-300 hover:bg-white/20'
+                  ? 'bg-slate-600 text-white shadow-md'
+                  : 'bg-slate-700/60 text-slate-300 hover:bg-slate-700'
               }`}
             >
               ⚪ Not Available
@@ -139,51 +143,51 @@ export const DonorDashboard: React.FC<DonorDashboardProps> = ({ onOpenAuth }) =>
       </div>
 
       {responseMsg && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 text-xs font-semibold flex items-center gap-2">
-          <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 text-xs font-bold flex items-center gap-2.5 shadow-xs animate-in fade-in">
+          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
           <span>{responseMsg}</span>
         </div>
       )}
 
       {/* Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <div className="p-5 bg-white rounded-3xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-blood-50 text-blood-600 flex items-center justify-center">
+        <div className="p-6 bg-white rounded-3xl border border-slate-200/90 shadow-xs flex items-center gap-4">
+          <div className="w-12 h-12 rounded-2xl bg-blood-50 text-blood-600 flex items-center justify-center border border-blood-100">
             <Heart className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-2xl font-black text-slate-900">{profile?.total_donations || 0}</p>
-            <p className="text-xs font-bold text-slate-400 uppercase">Donation Count</p>
+            <p className="text-3xl font-black text-slate-900 font-display">{profile?.total_donations || 0}</p>
+            <p className="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">Donations Logged</p>
           </div>
         </div>
 
-        <div className="p-5 bg-white rounded-3xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
+        <div className="p-6 bg-white rounded-3xl border border-slate-200/90 shadow-xs flex items-center gap-4">
+          <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100">
             <AlertTriangle className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-2xl font-black text-slate-900">{matchingRequests.length}</p>
-            <p className="text-xs font-bold text-slate-400 uppercase">Nearby Requests</p>
+            <p className="text-3xl font-black text-slate-900 font-display">{matchingRequests.length}</p>
+            <p className="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">Matching Requests</p>
           </div>
         </div>
 
-        <div className="p-5 bg-white rounded-3xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+        <div className="p-6 bg-white rounded-3xl border border-slate-200/90 shadow-xs flex items-center gap-4">
+          <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100">
             <ShieldCheck className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-2xl font-black text-slate-900">VERIFIED</p>
-            <p className="text-xs font-bold text-slate-400 uppercase">Account Status</p>
+            <p className="text-xl font-black text-emerald-600 font-display">VERIFIED</p>
+            <p className="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">Donor Verification</p>
           </div>
         </div>
 
-        <div className="p-5 bg-white rounded-3xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center">
+        <div className="p-6 bg-white rounded-3xl border border-slate-200/90 shadow-xs flex items-center gap-4">
+          <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100">
             <Calendar className="w-6 h-6" />
           </div>
           <div>
             <p className="text-sm font-bold text-slate-900">{profile?.last_donation_date || 'None logged'}</p>
-            <p className="text-xs font-bold text-slate-400 uppercase">Last Donation</p>
+            <p className="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">Last Recorded</p>
           </div>
         </div>
       </div>
@@ -191,52 +195,52 @@ export const DonorDashboard: React.FC<DonorDashboardProps> = ({ onOpenAuth }) =>
       {/* MATCHING BLOOD REQUESTS SECTION */}
       <div className="space-y-4">
         <div className="flex justify-between items-center">
-          <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-            <span>🩸 Requests Matching Your Group ({profile?.blood_group || 'O+'})</span>
+          <h2 className="text-base font-extrabold text-slate-900 font-display flex items-center gap-2">
+            <span>🩸 Active Requests Matching Your Blood Group ({profile?.blood_group || 'O+'})</span>
           </h2>
-          <span className="text-xs text-slate-500 font-medium">Sorted by urgency & proximity</span>
+          <span className="text-xs text-slate-500 font-medium">Sorted by district proximity & urgency</span>
         </div>
 
         {matchingRequests.length === 0 ? (
-          <div className="p-8 bg-white rounded-3xl border border-slate-200 text-center text-slate-400">
-            <p className="text-xs font-medium">No active blood requests matching {profile?.blood_group} in your area right now.</p>
+          <div className="p-10 bg-white rounded-3xl border border-slate-200/90 text-center text-slate-500 shadow-xs">
+            <p className="text-xs font-bold text-slate-700">No active blood requests matching {profile?.blood_group} in your district right now.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {matchingRequests.map((req) => (
-              <div key={req.id} className="p-6 bg-white rounded-3xl border border-slate-200 shadow-sm hover:border-blood-300 transition-all flex flex-col justify-between space-y-4">
+              <div key={req.id} className="p-6 bg-white rounded-3xl border border-slate-200/90 shadow-xs hover:border-blood-300 transition-all flex flex-col justify-between space-y-4">
                 <div>
                   <div className="flex justify-between items-start">
-                    <span className={`text-[10px] font-black uppercase px-2.5 py-1 rounded-full ${
+                    <span className={`text-[10px] font-extrabold uppercase px-3 py-1 rounded-full ${
                       req.urgency === 'EMERGENCY'
                         ? 'bg-red-100 text-red-700 border border-red-200 animate-pulse'
                         : 'bg-amber-100 text-amber-800'
                     }`}>
                       {req.urgency_display}
                     </span>
-                    <span className="text-xl font-black text-blood-600">{req.blood_group}</span>
+                    <span className="text-2xl font-black text-blood-600 font-display">{req.blood_group}</span>
                   </div>
 
-                  <h3 className="text-base font-extrabold text-slate-900 mt-2">{req.patient_name}</h3>
+                  <h3 className="text-base font-bold text-slate-900 mt-2">{req.patient_name}</h3>
                   <p className="text-xs text-slate-600 font-medium">{req.units_required} unit(s) required at <strong className="text-slate-800">{req.hospital_name}</strong></p>
-                  <p className="text-xs text-slate-400 mt-1 flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5" /> {req.district_name}, Tamil Nadu
+                  <p className="text-xs text-slate-500 mt-1 flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5 text-slate-400" /> {req.district_name}, Tamil Nadu
                   </p>
                   {req.notes && (
-                    <p className="text-xs text-slate-500 bg-slate-50 p-2.5 rounded-xl mt-3 italic">"{req.notes}"</p>
+                    <p className="text-xs text-slate-600 bg-slate-50 p-3 rounded-2xl border border-slate-100 mt-3 italic">"{req.notes}"</p>
                   )}
                 </div>
 
                 <div className="pt-3 border-t border-slate-100 flex gap-2">
                   <button
                     onClick={() => handleDonorResponse(req.id, 'CAN_HELP')}
-                    className="flex-1 py-2.5 bg-blood-600 hover:bg-blood-700 text-white font-bold text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5 transition-all"
+                    className="flex-1 py-3 bg-blood-600 hover:bg-blood-700 text-white font-extrabold text-xs rounded-xl shadow-md shadow-blood-600/20 flex items-center justify-center gap-1.5 transition-all"
                   >
                     <ThumbsUp className="w-4 h-4" /> I Can Help
                   </button>
                   <button
                     onClick={() => handleDonorResponse(req.id, 'NOT_AVAILABLE')}
-                    className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs rounded-xl"
+                    className="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-all"
                   >
                     Not Available
                   </button>
@@ -248,10 +252,10 @@ export const DonorDashboard: React.FC<DonorDashboardProps> = ({ onOpenAuth }) =>
       </div>
 
       {/* DONATION HISTORY LOG */}
-      <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
-        <h3 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+      <div className="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-xs space-y-4">
+        <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
           <Award className="w-4 h-4 text-blood-600" />
-          Your Donation History
+          Your Donation Records
         </h3>
 
         {donationHistory.length === 0 ? (
@@ -264,7 +268,7 @@ export const DonorDashboard: React.FC<DonorDashboardProps> = ({ onOpenAuth }) =>
                   <p className="font-bold text-slate-800">{rec.hospital_name}</p>
                   <p className="text-[11px] text-slate-400">{rec.donation_date}</p>
                 </div>
-                <span className="font-bold text-blood-600 bg-blood-50 px-2.5 py-1 rounded-lg">
+                <span className="font-extrabold text-blood-600 bg-blood-50 px-3 py-1 rounded-full border border-blood-200">
                   {rec.units_donated} Unit(s)
                 </span>
               </div>
@@ -274,11 +278,11 @@ export const DonorDashboard: React.FC<DonorDashboardProps> = ({ onOpenAuth }) =>
       </div>
 
       {/* Medical Eligibility Banner */}
-      <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl text-xs text-amber-800 leading-relaxed flex items-start gap-3">
+      <div className="p-4 bg-amber-50 border border-amber-200/80 rounded-2xl text-xs text-amber-900 leading-relaxed flex items-start gap-3 shadow-2xs">
         <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
         <div>
-          <strong className="block font-bold">Medical Eligibility Notice:</strong>
-          FindBlood connects donors with requesters but does not evaluate medical eligibility. Donors must be screened and verified by healthcare professionals at the hospital prior to blood donation.
+          <strong className="block font-extrabold">Medical Eligibility Notice:</strong>
+          FindBlood matches voluntary donors with hospital requirements. Blood collection and medical screening eligibility checks are performed directly at hospital blood bank premises by registered health officers.
         </div>
       </div>
 
