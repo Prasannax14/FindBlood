@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Heart, Search, UserPlus, AlertTriangle, Shield, MapPin, Bell, Building2, CheckCircle2, ArrowRight, Activity } from 'lucide-react';
+import { Heart, Search, UserPlus, AlertTriangle, Shield, MapPin, Bell, Building2, CheckCircle2, ArrowRight, Activity, Zap } from 'lucide-react';
+import { BloodDropIcon } from '../components/BloodDropIcon';
 import type { BloodGroupType, AdminAnalytics } from '../types';
 import { api } from '../services/api';
 
@@ -68,8 +69,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             
             {/* Live Status Pill */}
             <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-blood-950/80 border border-blood-500/40 text-blood-300 text-xs font-extrabold uppercase tracking-wider backdrop-blur-md shadow-lg shadow-blood-950/50">
-              <span className="w-2.5 h-2.5 rounded-full bg-blood-500 animate-ping"></span>
-              <span>⚡ Real-Time Blood Dispatch Engine • Tamil Nadu</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-blood-500"></span>
+              <span className="flex items-center gap-1.5"><Zap className="w-3.5 h-3.5 text-amber-400 fill-amber-400" /> Real-Time Blood Dispatch Engine • Tamil Nadu</span>
             </div>
 
             {/* Main Headline */}
@@ -87,16 +88,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
               <button
                 onClick={() => onNavigate('find-blood')}
-                className="w-full sm:w-auto px-9 py-4.5 bg-gradient-to-r from-blood-600 to-red-600 hover:from-blood-500 hover:to-red-500 text-white font-extrabold text-base rounded-2xl shadow-xl shadow-blood-600/40 transition-all hover:scale-105 flex items-center justify-center gap-2.5 group"
+                className="w-full sm:w-auto px-9 py-4.5 bg-gradient-to-r from-blood-600 to-red-600 hover:from-blood-500 hover:to-red-500 text-white font-extrabold text-base rounded-2xl shadow-xl shadow-blood-600/40 transition-all flex items-center justify-center gap-2.5 group"
               >
-                <Search className="w-5 h-5 text-blood-100 group-hover:scale-110 transition-transform" />
+                <Search className="w-5 h-5 text-blood-100 transition-transform" />
                 Find Blood Available
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 transition-transform" />
               </button>
 
               <button
                 onClick={() => onOpenAuth('register')}
-                className="w-full sm:w-auto px-9 py-4.5 bg-white/10 hover:bg-white/15 text-white font-bold text-base rounded-2xl backdrop-blur-md border border-white/20 transition-all hover:scale-105 flex items-center justify-center gap-2.5"
+                className="w-full sm:w-auto px-9 py-4.5 bg-white/10 hover:bg-white/15 text-white font-bold text-base rounded-2xl backdrop-blur-md border border-white/20 transition-all flex items-center justify-center gap-2.5"
               >
                 <UserPlus className="w-5 h-5 text-blood-400" />
                 Become a Donor
@@ -107,10 +108,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div className="pt-4">
               <button
                 onClick={onOpenEmergency}
-                className="emergency-pulse inline-flex items-center gap-3.5 px-8 py-4.5 bg-gradient-to-r from-red-600 via-blood-600 to-rose-700 hover:from-red-700 hover:to-rose-800 text-white font-black text-sm uppercase tracking-wider rounded-full shadow-2xl transition-all hover:scale-105 border border-red-400/40"
+                className="inline-flex items-center gap-3.5 px-8 py-4.5 bg-gradient-to-r from-red-600 via-blood-600 to-rose-700 hover:from-red-700 hover:to-rose-800 text-white font-black text-sm uppercase tracking-wider rounded-full shadow-2xl transition-all border border-red-400/40"
               >
-                <AlertTriangle className="w-6 h-6 animate-bounce text-amber-300" />
-                <span>🆘 Urgent Emergency Request Needed? Click Here</span>
+                <AlertTriangle className="w-6 h-6 text-amber-300" />
+                <span>Urgent Emergency Request Needed? Click Here</span>
               </button>
             </div>
 
@@ -159,10 +160,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 key={group}
                 onClick={() => handleGroupSelect(group)}
-                className="p-5 rounded-2xl bg-white border border-slate-200/90 hover:border-blood-500 hover:bg-gradient-to-b hover:from-blood-600 hover:to-blood-700 hover:text-white shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-blood-600/20 text-center group flex flex-col items-center gap-2"
+                className="p-5 rounded-2xl bg-white border border-slate-200/90 hover:border-blood-500 hover:bg-gradient-to-b hover:from-blood-600 hover:to-blood-700 hover:text-white shadow-xs transition-all duration-200 text-center group flex flex-col items-center gap-2"
               >
                 <div className="w-11 h-11 rounded-full bg-blood-50 group-hover:bg-white/20 text-blood-600 group-hover:text-white flex items-center justify-center font-extrabold text-sm transition-colors">
-                  🩸
+                  <BloodDropIcon variant="solid" className="w-5 h-5 text-blood-600 group-hover:text-white transition-colors" />
                 </div>
                 <span className="text-2xl font-black tracking-tight font-display">{group}</span>
                 <span className="text-[10px] uppercase font-extrabold text-slate-400 group-hover:text-white/90">Find Matches</span>
