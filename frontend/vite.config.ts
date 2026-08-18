@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/FindBlood/', // GitHub Pages repo base URL
+  base: '/',
   server: {
     port: 5173,
     proxy: {
