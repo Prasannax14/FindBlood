@@ -94,9 +94,9 @@ export const FindBloodPage: React.FC<FindBloodPageProps> = ({
 
         <button
           onClick={onOpenEmergency}
-          className="emergency-pulse relative z-10 px-6 py-3 bg-gradient-to-r from-red-600 via-blood-600 to-rose-700 hover:from-red-700 hover:to-rose-800 text-white font-extrabold text-xs uppercase tracking-wider rounded-full shadow-lg flex items-center gap-2"
+          className="relative z-10 px-6 py-3 bg-gradient-to-r from-red-600 via-blood-600 to-rose-700 hover:from-red-700 hover:to-rose-800 text-white font-extrabold text-xs uppercase tracking-wider rounded-full shadow-lg flex items-center gap-2"
         >
-          <AlertTriangle className="w-4 h-4 text-amber-300 animate-bounce" />
+          <AlertTriangle className="w-4 h-4 text-amber-300" />
           <span>Need Emergency Request?</span>
         </button>
       </div>
@@ -121,7 +121,7 @@ export const FindBloodPage: React.FC<FindBloodPageProps> = ({
                   onClick={() => setBloodGroup(group)}
                   className={`py-3.5 rounded-2xl font-black text-sm transition-all text-center ${
                     bloodGroup === group
-                      ? 'bg-blood-600 text-white shadow-md shadow-blood-600/30 scale-105 ring-2 ring-blood-500 font-display'
+                      ? 'bg-blood-600 text-white shadow-md shadow-blood-600/30 ring-2 ring-blood-500 font-display'
                       : 'bg-slate-100/80 text-slate-700 hover:bg-slate-200 font-display'
                   }`}
                 >
@@ -321,7 +321,7 @@ export const FindBloodPage: React.FC<FindBloodPageProps> = ({
                         <div className="flex justify-between text-slate-600">
                           <span className="text-[11px] font-medium">Availability:</span>
                           <span className="font-bold text-emerald-600 flex items-center gap-1 text-[11px]">
-                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                             Available
                           </span>
                         </div>
