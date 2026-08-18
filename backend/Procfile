@@ -1,0 +1,1 @@
+web: gunicorn findblood.wsgi --log-file -
