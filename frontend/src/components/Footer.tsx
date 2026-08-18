@@ -1,5 +1,6 @@
 import React from 'react';
-import { Heart, ShieldCheck, MapPin, AlertCircle, ArrowUpRight } from 'lucide-react';
+import { ShieldCheck, MapPin, AlertCircle, ArrowUpRight, Siren } from 'lucide-react';
+import { BloodDropIcon } from './BloodDropIcon';
 
 interface FooterProps {
   onNavigate: (view: string) => void;
@@ -16,8 +17,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Col 1: Brand & Tagline */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blood-700 to-blood-500 flex items-center justify-center text-white shadow-lg shadow-blood-600/30">
-                <Heart className="w-5 h-5 fill-white" />
+              <div className="w-10 h-10 rounded-2xl bg-slate-900 border border-blood-600/30 flex items-center justify-center text-white shadow-lg shadow-blood-600/30">
+                <BloodDropIcon variant="gradient" className="w-6 h-6" />
               </div>
               <span className="font-extrabold text-2xl text-white font-display">Find<span className="text-blood-500">Blood</span></span>
             </div>
@@ -25,7 +26,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               Find blood. Save lives.
             </p>
             <p className="text-xs text-slate-400 leading-relaxed">
-              A dedicated Tamil Nadu digital platform connecting voluntary blood donors, seekers, verified hospitals, and blood banks during emergency and standard medical requirements.
+              Official real-time emergency blood dispatch & verified donor network operating across all 38 districts of Tamil Nadu.
             </p>
           </div>
 
@@ -47,8 +48,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <button onClick={() => onNavigate('create-request')} className="text-blood-400 font-extrabold hover:underline flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-blood-500 animate-ping"></span>
-                  <span>🆘 Emergency Request Dispatch</span>
+                  <span className="w-2 h-2 rounded-full bg-blood-500"></span>
+                  <span className="flex items-center gap-1.5"><Siren className="w-3.5 h-3.5 text-rose-400" />Emergency Request Dispatch</span>
                 </button>
               </li>
               <li>
