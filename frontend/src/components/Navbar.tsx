@@ -45,14 +45,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => onNavigate('landing')} 
             className="flex items-center gap-3.5 cursor-pointer group select-none"
           >
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blood-800 via-blood-600 to-rose-500 flex items-center justify-center text-white shadow-lg shadow-blood-600/30 group-hover:scale-105 group-hover:shadow-blood-600/50 transition-all duration-300">
-              <Heart className="w-6 h-6 fill-white animate-pulse" />
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blood-800 via-blood-600 to-rose-500 flex items-center justify-center text-white shadow-lg shadow-blood-600/30 transition-all duration-300">
+              <Heart className="w-6 h-6 fill-white" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-2xl tracking-tight text-slate-900 font-display">Find<span className="text-blood-600">Blood</span></span>
                 <span className="bg-blood-50 text-blood-700 text-[10px] font-extrabold px-2 py-0.5 rounded-full border border-blood-200/60 uppercase tracking-wider flex items-center gap-1 shadow-2xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blood-600 animate-ping"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-blood-600"></span>
                   Tamil Nadu
                 </span>
               </div>
@@ -118,10 +118,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Urgent Emergency Quick Trigger */}
             <button
               onClick={onOpenEmergency}
-              className="emergency-pulse flex items-center gap-2 bg-gradient-to-r from-red-600 via-blood-600 to-rose-700 hover:from-red-700 hover:to-rose-800 text-white font-extrabold text-xs uppercase tracking-wider px-4 py-2.5 rounded-full shadow-md shadow-blood-600/30 transition-all hover:scale-105 active:scale-95 border border-red-400/30"
+              className="flex items-center gap-2 bg-gradient-to-r from-red-600 via-blood-600 to-rose-700 hover:from-red-700 hover:to-rose-800 text-white font-extrabold text-xs uppercase tracking-wider px-4 py-2.5 rounded-full shadow-md shadow-blood-600/30 transition-all border border-red-400/30"
             >
-              <AlertTriangle className="w-4 h-4 animate-bounce text-amber-300" />
-              <span>🆘 Urgent Request</span>
+              <AlertTriangle className="w-4 h-4 text-amber-300" />
+              <span>Urgent Request</span>
             </button>
 
             {/* Notification Bell */}
@@ -133,7 +133,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <Bell className="w-5 h-5" />
                 {unreadCount > 0 && (
-                  <span className="absolute top-1 right-1 bg-blood-600 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow-sm animate-pulse">
+                  <span className="absolute top-1 right-1 bg-blood-600 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow-sm">
                     {unreadCount > 9 ? '9+' : unreadCount}
                   </span>
                 )}
@@ -159,7 +159,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                 {userDropdownOpen && (
                   <div 
-                    className="absolute right-0 mt-2 w-60 bg-white rounded-2xl shadow-xl border border-slate-200/80 py-2 z-50 animate-in fade-in slide-in-from-top-2"
+                    className="absolute right-0 mt-2 w-60 bg-white rounded-2xl shadow-xl border border-slate-200/80 py-2 z-50"
                     onMouseLeave={() => setUserDropdownOpen(false)}
                   >
                     <div className="px-4 py-3 border-b border-slate-100 bg-slate-50/50 rounded-t-2xl">
@@ -209,7 +209,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </button>
                 <button
                   onClick={() => onOpenAuth('register')}
-                  className="bg-blood-600 hover:bg-blood-700 text-white font-extrabold text-xs px-5 py-2.5 rounded-full shadow-md shadow-blood-600/20 transition-all hover:scale-105 flex items-center gap-1.5"
+                  className="bg-blood-600 hover:bg-blood-700 text-white font-extrabold text-xs px-5 py-2.5 rounded-full shadow-md shadow-blood-600/20 transition-all flex items-center gap-1.5"
                 >
                   <Shield className="w-3.5 h-3.5 text-blood-200" />
                   Become Donor / Register
@@ -222,9 +222,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex md:hidden items-center gap-2">
             <button
               onClick={onOpenEmergency}
-              className="bg-blood-600 text-white text-[11px] font-bold px-3 py-2 rounded-full shadow-sm"
+              className="bg-blood-600 text-white text-[11px] font-bold px-3 py-2 rounded-full shadow-sm flex items-center gap-1.5"
             >
-              🆘 Emergency
+              <AlertTriangle className="w-3.5 h-3.5 text-amber-300" />
+              Emergency
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
