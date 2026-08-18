@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Heart, CheckCircle2, AlertTriangle, ShieldCheck, MapPin, Calendar, Award, ThumbsUp } from 'lucide-react';
+import { CheckCircle2, AlertTriangle, ShieldCheck, MapPin, Calendar, Award, ThumbsUp } from 'lucide-react';
+import { BloodDropIcon } from '../components/BloodDropIcon';
 import { useAuth } from '../context/AuthContext';
 import type { DonorProfile, BloodRequest, DonationRecord, AvailabilityStatus } from '../types';
 import { api } from '../services/api';
@@ -15,64 +16,68 @@ export const DonorDashboard: React.FC<DonorDashboardProps> = ({ onOpenAuth }) =>
   const [profile, setProfile] = useState<DonorProfile | null>(donorProfile);
   const [matchingRequests, setMatchingRequests] = useState<BloodRequest[]>([]);
   const [donationHistory, setDonationHistory] = useState<DonationRecord[]>([]);
+
   const [responseMsg, setResponseMsg] = useState<string | null>(null);
 
   useEffect(() => {
+    if (donorProfile) {
+      setProfile(donorProfile);
+    }
+  }, [donorProfile]);
+
+  useEffect(() => {
     if (user && user.role === 'DONOR') {
-      loadDonorData();
+      loadDashboardData();
     }
   }, [user]);
 
-  const loadDonorData = async () => {
+  const loadDashboardData = async () => {
     try {
-      const dp = await api.donors.getProfile();
-      setProfile(dp);
-      updateDonorProfileState(dp);
+      const [profData, matchData, histData] = await Promise.all([
+        api.donors.getProfile(),
+        api.requests.getRequests({ blood_group: donorProfile?.blood_group || 'O+' }),
+        api.donors.getRecords()
+      ]);
 
-      // Fetch matching requests for this donor's blood group
-      const reqs = await api.requests.getRequests({ blood_group: dp.blood_group });
-      setMatchingRequests(reqs);
-
-      // Fetch donation records
-      const records = await api.donors.getRecords();
-      setDonationHistory(records);
+      setProfile(profData);
+      updateDonorProfileState(profData);
+      setMatchingRequests(matchData);
+      setDonationHistory(histData);
     } catch (err) {
       console.error(err);
     }
   };
 
   const handleStatusChange = async (newStatus: AvailabilityStatus) => {
-    if (!profile) return;
     try {
       const updated = await api.donors.updateProfile({ availability_status: newStatus });
       setProfile(updated);
       updateDonorProfileState(updated);
-    } catch (err) {
-      console.error('Failed to update status:', err);
+      setResponseMsg(`Availability updated to ${newStatus.replace('_', ' ')}`);
+      setTimeout(() => setResponseMsg(null), 4000);
+    } catch (err: any) {
+      alert(err.message || 'Failed to update status');
     }
   };
 
   const handleDonorResponse = async (requestId: number, responseType: 'CAN_HELP' | 'NOT_AVAILABLE') => {
     try {
-      await api.requests.respond(requestId, responseType, 'I am available and will reach the hospital.');
-      setResponseMsg(responseType === 'CAN_HELP' ? 'Thank you! Your willingness to help has been sent to the requester.' : 'Response noted.');
+      await api.requests.respond(requestId, responseType, 'I am available to donate');
+      setResponseMsg(responseType === 'CAN_HELP' ? 'Thank you! Your willingness to help has been sent.' : 'Response noted.');
+      loadDashboardData();
       setTimeout(() => setResponseMsg(null), 5000);
-      loadDonorData();
     } catch (err: any) {
-      alert(err.message || 'Error responding to request.');
+      alert(err.message || 'Failed to submit response');
     }
   };
 
   if (!user) {
     return (
       <div className="max-w-md mx-auto py-20 text-center space-y-4 px-4">
-        <div className="w-16 h-16 bg-blood-100 text-blood-600 rounded-full flex items-center justify-center mx-auto shadow-md">
-          <Heart className="w-8 h-8" />
-        </div>
-        <h2 className="text-2xl font-black text-slate-900 font-display">Donor Portal Access</h2>
-        <p className="text-xs text-slate-500">Please log in to manage your availability and view matching blood requests.</p>
-        <button onClick={() => onOpenAuth('login')} className="px-6 py-3 bg-blood-600 hover:bg-blood-700 text-white font-extrabold text-xs rounded-2xl shadow-md">
-          Log In to Access
+        <h2 className="text-2xl font-black text-slate-900 font-display">Donor Dashboard</h2>
+        <p className="text-xs text-slate-500">Log in to view active blood requests matching your blood group & manage availability.</p>
+        <button onClick={() => onOpenAuth('login')} className="px-6 py-3 bg-blood-600 text-white font-extrabold text-xs rounded-2xl shadow-md">
+          Log In as Donor
         </button>
       </div>
     );
@@ -81,7 +86,7 @@ export const DonorDashboard: React.FC<DonorDashboardProps> = ({ onOpenAuth }) =>
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       
-      {/* Top Welcome Header */}
+      {/* DONOR HERO BANNER */}
       <div className="bg-slate-900 text-white p-8 rounded-3xl shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative overflow-hidden border border-slate-800">
         <div className="absolute top-0 right-0 w-80 h-80 bg-blood-600/10 blur-[80px] rounded-full pointer-events-none"></div>
 
@@ -91,7 +96,7 @@ export const DonorDashboard: React.FC<DonorDashboardProps> = ({ onOpenAuth }) =>
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-black font-display">Welcome back, 👋 {user.first_name || user.username}</h1>
+              <h1 className="text-2xl font-black font-display">Welcome back, {user.first_name || user.username}</h1>
               {profile?.verification_status === 'VERIFIED' && (
                 <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5" /> Verified Donor
@@ -116,7 +121,7 @@ export const DonorDashboard: React.FC<DonorDashboardProps> = ({ onOpenAuth }) =>
                   : 'bg-slate-700/60 text-slate-300 hover:bg-slate-700'
               }`}
             >
-              🟢 Available
+              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-400"></span>Available</span>
             </button>
             <button
               onClick={() => handleStatusChange('TEMPORARILY_UNAVAILABLE')}
@@ -126,7 +131,7 @@ export const DonorDashboard: React.FC<DonorDashboardProps> = ({ onOpenAuth }) =>
                   : 'bg-slate-700/60 text-slate-300 hover:bg-slate-700'
               }`}
             >
-              🟡 Temp. Unavailable
+              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-amber-400"></span>Temp. Unavailable</span>
             </button>
             <button
               onClick={() => handleStatusChange('UNAVAILABLE')}
@@ -136,7 +141,7 @@ export const DonorDashboard: React.FC<DonorDashboardProps> = ({ onOpenAuth }) =>
                   : 'bg-slate-700/60 text-slate-300 hover:bg-slate-700'
               }`}
             >
-              ⚪ Not Available
+              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-slate-400"></span>Not Available</span>
             </button>
           </div>
         </div>
@@ -153,7 +158,7 @@ export const DonorDashboard: React.FC<DonorDashboardProps> = ({ onOpenAuth }) =>
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <div className="p-6 bg-white rounded-3xl border border-slate-200/90 shadow-xs flex items-center gap-4">
           <div className="w-12 h-12 rounded-2xl bg-blood-50 text-blood-600 flex items-center justify-center border border-blood-100">
-            <Heart className="w-6 h-6" />
+            <BloodDropIcon variant="gradient" className="w-6 h-6" />
           </div>
           <div>
             <p className="text-3xl font-black text-slate-900 font-display">{profile?.total_donations || 0}</p>
@@ -196,7 +201,7 @@ export const DonorDashboard: React.FC<DonorDashboardProps> = ({ onOpenAuth }) =>
       <div className="space-y-4">
         <div className="flex justify-between items-center">
           <h2 className="text-base font-extrabold text-slate-900 font-display flex items-center gap-2">
-            <span>🩸 Active Requests Matching Your Blood Group ({profile?.blood_group || 'O+'})</span>
+            <span className="flex items-center gap-2"><BloodDropIcon variant="gradient" className="w-5 h-5" /> Active Requests Matching Your Blood Group ({profile?.blood_group || 'O+'})</span>
           </h2>
           <span className="text-xs text-slate-500 font-medium">Sorted by district proximity & urgency</span>
         </div>
@@ -213,7 +218,7 @@ export const DonorDashboard: React.FC<DonorDashboardProps> = ({ onOpenAuth }) =>
                   <div className="flex justify-between items-start">
                     <span className={`text-[10px] font-extrabold uppercase px-3 py-1 rounded-full ${
                       req.urgency === 'EMERGENCY'
-                        ? 'bg-red-100 text-red-700 border border-red-200 animate-pulse'
+                        ? 'bg-red-100 text-red-700 border border-red-200'
                         : 'bg-amber-100 text-amber-800'
                     }`}>
                       {req.urgency_display}
