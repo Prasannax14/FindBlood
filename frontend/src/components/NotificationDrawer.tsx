@@ -1,5 +1,6 @@
 import React from 'react';
-import { X, Bell, CheckCircle2, AlertTriangle, Droplet, ExternalLink } from 'lucide-react';
+import { X, Bell, CheckCircle2, AlertTriangle, ExternalLink } from 'lucide-react';
+import { BloodDropIcon } from './BloodDropIcon';
 import type { NotificationItem } from '../types';
 import { api } from '../services/api';
 
@@ -46,7 +47,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
       case 'RESPONSE_RECEIVED':
         return <CheckCircle2 className="w-5 h-5 text-emerald-600" />;
       default:
-        return <Droplet className="w-5 h-5 text-blue-600" />;
+        return <BloodDropIcon variant="gradient" className="w-5 h-5" />;
     }
   };
 
