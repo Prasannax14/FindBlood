@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { X, Heart, Building2, UserCheck, AlertCircle, Shield } from 'lucide-react';
+import { X, Building2, UserCheck, AlertCircle, Shield } from 'lucide-react';
+import { BloodDropIcon } from './BloodDropIcon';
 import { useAuth } from '../context/AuthContext';
 import type { UserRole } from '../types';
 
@@ -66,7 +67,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden animate-in fade-in zoom-in-95">
+      <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden">
         
         {/* Header */}
         <div className="p-6 bg-gradient-to-r from-slate-900 via-slate-900 to-blood-950 text-white relative">
@@ -77,8 +78,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <X className="w-5 h-5" />
           </button>
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blood-700 to-blood-500 flex items-center justify-center shadow-md">
-              <Heart className="w-6 h-6 fill-white" />
+            <div className="w-11 h-11 rounded-2xl bg-slate-900 border border-blood-600/40 flex items-center justify-center shadow-md">
+              <BloodDropIcon variant="gradient" className="w-6 h-6" />
             </div>
             <div>
               <h3 className="text-xl font-black font-display">
@@ -143,7 +144,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       : 'border-slate-200 text-slate-600 hover:bg-slate-50 font-bold'
                   }`}
                 >
-                  <Heart className="w-5 h-5 text-blood-600" />
+                  <BloodDropIcon variant="solid" className="w-5 h-5 text-blood-600" />
                   <span className="text-[11px]">Donor</span>
                 </button>
                 <button
