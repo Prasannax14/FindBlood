@@ -1,0 +1,14 @@
+{
+  "builds": [
+    {
+      "src": "findblood/wsgi.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "findblood/wsgi.py"
+    }
+  ]
+}
