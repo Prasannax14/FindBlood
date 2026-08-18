@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { PlusCircle, CheckCircle2, AlertTriangle, Clock } from 'lucide-react';
+import { PlusCircle, CheckCircle2, AlertTriangle, Clock, Siren } from 'lucide-react';
+import { BloodDropIcon } from '../components/BloodDropIcon';
 import type { BloodGroupType, District, City, UrgencyLevel } from '../types';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
@@ -16,30 +17,32 @@ export const CreateRequestPage: React.FC<CreateRequestPageProps> = ({
 }) => {
   const { user } = useAuth();
   
-  const [patientName, setPatientName] = useState('');
+  const [urgency, setUrgency] = useState<UrgencyLevel>(isEmergencyDefault ? 'EMERGENCY' : 'NORMAL');
+  const [patientName, setPatientName] = useState<string>('');
   const [bloodGroup, setBloodGroup] = useState<BloodGroupType>('O+');
-  const [unitsRequired, setUnitsRequired] = useState<number>(2);
-  const [hospitalName, setHospitalName] = useState('');
+  const [unitsRequired, setUnitsRequired] = useState<number>(1);
+  const [districts, setDistricts] = useState<District[]>([]);
   const [selectedDistrict, setSelectedDistrict] = useState<string>('Salem');
   const [districtId, setDistrictId] = useState<number | undefined>(undefined);
-  const [districts, setDistricts] = useState<District[]>([]);
   const [cities, setCities] = useState<City[]>([]);
   const [selectedCityId, setSelectedCityId] = useState<string>('');
   const [requiredDate, setRequiredDate] = useState<string>(new Date().toISOString().split('T')[0]);
-  const [urgency, setUrgency] = useState<UrgencyLevel>(isEmergencyDefault ? 'EMERGENCY' : 'URGENT');
-  const [contactPhone, setContactPhone] = useState(user?.phone_number || '');
-  const [notes, setNotes] = useState('');
+  const [hospitalName, setHospitalName] = useState<string>('');
+  const [contactPhone, setContactPhone] = useState<string>(user?.phone_number || '');
+  const [notes, setNotes] = useState<string>('');
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [success, setSuccess] = useState<boolean>(false);
-  const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
-    api.locations.getDistricts('Tamil Nadu').then(data => {
-      setDistricts(data);
-      const salem = data.find(d => d.name === 'Salem');
-      if (salem) setDistrictId(salem.id);
-    });
+    api.locations.getDistricts('Tamil Nadu')
+      .then((data) => {
+        setDistricts(data);
+        const salem = data.find(d => d.name === 'Salem');
+        if (salem) setDistrictId(salem.id);
+      })
+      .catch((err) => console.error(err));
   }, []);
 
   const handleDistrictChange = (dName: string) => {
@@ -52,33 +55,35 @@ export const CreateRequestPage: React.FC<CreateRequestPageProps> = ({
     }
   };
 
+  useEffect(() => {
+    if (selectedDistrict) {
+      api.locations.getCities(undefined, selectedDistrict)
+        .then((data) => setCities(data))
+        .catch(() => setCities([]));
+    }
+  }, [selectedDistrict]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!patientName || !hospitalName || !selectedDistrict) {
-      setErrorMsg('Please fill in all mandatory patient, hospital, and location details.');
-      return;
-    }
-
+    setErrorMsg(null);
     setIsSubmitting(true);
-    setErrorMsg('');
 
     try {
       await api.requests.createRequest({
         patient_name: patientName,
         blood_group: bloodGroup,
-        units_required: unitsRequired,
-        hospital_name: hospitalName,
+        units_required: Number(unitsRequired),
         district: districtId,
-        city: selectedCityId ? parseInt(selectedCityId) : null,
+        city: selectedCityId ? parseInt(selectedCityId) : undefined,
         required_date: requiredDate,
-        urgency: urgency,
+        hospital_name: hospitalName,
         contact_phone: contactPhone,
-        notes: notes
+        urgency,
+        notes
       });
-
       setSuccess(true);
     } catch (err: any) {
-      setErrorMsg(err.message || 'Failed to create blood request. Please check details.');
+      setErrorMsg(err.message || 'Failed to submit request. Please check all fields.');
     } finally {
       setIsSubmitting(false);
     }
@@ -88,9 +93,9 @@ export const CreateRequestPage: React.FC<CreateRequestPageProps> = ({
 
   if (success) {
     return (
-      <div className="max-w-2xl mx-auto px-4 py-16 text-center space-y-6">
-        <div className="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-lg">
-          <CheckCircle2 className="w-12 h-12" />
+      <div className="max-w-xl mx-auto py-16 px-4 text-center space-y-6">
+        <div className="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
+          <CheckCircle2 className="w-10 h-10" />
         </div>
         <h2 className="text-3xl font-black text-slate-900 font-display">Blood Request Created Successfully!</h2>
         <p className="text-slate-600 text-sm leading-relaxed max-w-md mx-auto">
@@ -100,7 +105,7 @@ export const CreateRequestPage: React.FC<CreateRequestPageProps> = ({
         <div className="p-6 bg-white rounded-3xl border border-slate-200 text-xs text-slate-600 space-y-2 shadow-xs max-w-md mx-auto text-left">
           <div className="flex justify-between items-center border-b border-slate-100 pb-2">
             <span className="font-bold text-slate-800">Status:</span>
-            <span className="font-extrabold text-blood-600 bg-blood-50 px-2.5 py-0.5 rounded-full border border-blood-200">🟢 ACTIVE MATCHING</span>
+            <span className="flex items-center gap-1 font-extrabold text-blood-600 bg-blood-50 px-2.5 py-0.5 rounded-full border border-blood-200"><span className="w-2 h-2 rounded-full bg-emerald-500"></span>ACTIVE MATCHING</span>
           </div>
           <p><span className="font-medium text-slate-500">Patient Reference:</span> <strong className="text-slate-900">{patientName}</strong> ({unitsRequired} units)</p>
           <p><span className="font-medium text-slate-500">Hospital Location:</span> <strong className="text-slate-900">{hospitalName}, {selectedDistrict}</strong></p>
@@ -137,14 +142,14 @@ export const CreateRequestPage: React.FC<CreateRequestPageProps> = ({
           <div className="flex items-center gap-2">
             <PlusCircle className="w-6 h-6 text-blood-400" />
             <h1 className="text-2xl font-black font-display">
-              {urgency === 'EMERGENCY' ? '🆘 Emergency Blood Dispatch Request' : 'Create Blood Request'}
+              {urgency === 'EMERGENCY' ? 'Emergency Blood Dispatch Request' : 'Create Blood Request'}
             </h1>
           </div>
           <p className="text-xs text-slate-300 mt-1 max-w-xl">
             Specify patient and hospital details to trigger immediate location-aware matching across Tamil Nadu.
           </p>
         </div>
-        <span className="text-4xl font-black text-blood-400 hidden sm:block">🩸</span>
+        <BloodDropIcon variant="gradient" className="w-10 h-10 hidden sm:block" />
       </div>
 
       {/* Main Form */}
@@ -203,8 +208,8 @@ export const CreateRequestPage: React.FC<CreateRequestPageProps> = ({
               }`}
             >
               <div className="flex justify-between items-center">
-                <span className="font-black text-xs text-blood-700">🆘 Emergency</span>
-                <span className="w-2.5 h-2.5 rounded-full bg-blood-600 animate-ping"></span>
+                <span className="font-black text-xs text-blood-700 flex items-center gap-1"><Siren className="w-3.5 h-3.5 text-blood-600" /> Emergency</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-blood-600"></span>
               </div>
               <span className="block text-[11px] text-blood-600 font-bold mt-1">Immediate dispatch needed</span>
             </button>
